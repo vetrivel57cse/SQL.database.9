@@ -1,0 +1,33 @@
+CREATE TABLE Student (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    marks INTEGER
+);
+
+CREATE TABLE Audit_Log (
+    log_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER,
+    old_marks INTEGER,
+    new_marks INTEGER,
+    change_date DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TRIGGER student_update
+AFTER UPDATE ON Student
+FOR EACH ROW
+BEGIN
+    INSERT INTO Audit_Log
+    (student_id, old_marks, new_marks)
+    VALUES
+    (OLD.id, OLD.marks, NEW.marks);
+END;
+
+INSERT INTO Student VALUES (1, 'Arun', 80);
+
+UPDATE Student
+SET marks = 90
+WHERE id = 1;
+
+SELECT * FROM Student;
+
+SELECT * FROM Audit_Log;
